@@ -12,6 +12,7 @@ import HootList from "./pages/HootList/HootList";
 import * as hootService from "./services/hootService";
 import HootDetail from "./pages/HootDetail/HootDetail";
 import HootForm from "./pages/HootForm/HootForm";
+import CommentForm from "./components/CommentForm/CommentForm";
 
 function App() {
   const makeToastMessage = (text) => toast(text);
@@ -72,6 +73,22 @@ function App() {
     }
   };
 
+  const handleUpdateComment = async (comment, hootId, commentId) => {
+    try {
+      const updatedComment = await hootService.updateComment(
+        commentId,
+        hootId,
+        comment,
+      );
+      if (updatedComment.err) throw new Error(updatedComment.err);
+
+      navigate(`/hoots/${hootId}`);
+      toast("Comment successfully updated!");
+    } catch (error) {
+      toast(error.message);
+    }
+  };
+
   return (
     <>
       <Navbar />
@@ -91,6 +108,12 @@ function App() {
             <Route
               path="/hoots/:hootId/edit"
               element={<HootForm handleEditHoot={handleEditHoot} />}
+            />
+            <Route
+              path="/hoots/:hootId/comments/:commentId/edit"
+              element={
+                <CommentForm handleUpdateComment={handleUpdateComment} />
+              }
             />
           </>
         ) : (

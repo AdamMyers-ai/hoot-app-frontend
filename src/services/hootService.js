@@ -103,3 +103,37 @@ export const addComment = async (comment, hootId) => {
     throw new Error(error.message);
   }
 };
+
+export const deleteComment = async (commentId, hootId) => {
+  try {
+    const res = await fetch(`${BASE_URL}/${hootId}/comments/${commentId}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+    const data = res.json();
+
+    return data;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+export const updateComment = async (commentId, hootId, comment) => {
+  try {
+    const res = await fetch(`${BASE_URL}/${hootId}/comments/${commentId}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(comment),
+    });
+    const data = res.json();
+
+    return data;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
